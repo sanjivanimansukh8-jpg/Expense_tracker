@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            text-align: center;
+        }
+        .container {
+            background: white;
+            width: 350px;
+            margin: 100px auto;
+            border: 2px solid blue;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            margin-bottom: 15px;
+        }
+        input {
+            padding: 10px;
+            width: 65%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .add-btn {
+            background: green;
+            color: white;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li {
+            background: #f4f4f4;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .actions button {
+            margin-left: 5px;
+        }
+        .delete {
+            background: red;
+            color: white;
+        }
+        .edit {
+            background: orange;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2>To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button class="add-btn" onclick="addTask()">Add</button>
+    <ul id="list"></ul>
+</div>
+<script>
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let task = input.value.trim();
+        if (task === "") {
+            alert("Please enter a task");
+            return;
+        }
+        let li = document.createElement("li");
+        li.innerHTML = `
+            <span onclick="markDone(this)">${task}</span>
+            <div class="actions">
+                <button class="edit" onclick="editTask(this)">Edit</button>
+                <button class="delete" onclick="deleteTask(this)">Delete</button>
+            </div>
+        `;
+        document.getElementById("list").appendChild(li);
+        input.value = "";
+    }
+    function deleteTask(btn) {
+        btn.parentElement.parentElement.remove();
+    }
+    function editTask(btn) {
+        let span = btn.parentElement.parentElement.querySelector("span");
+        let newTask = prompt("Edit your task:", span.innerText);
+        if (newTask !== null && newTask.trim() !== "") {
+            span.innerText = newTask;
+        }
+    }
+    function markDone(span) {
+        span.classList.toggle("done");
+    }
+</script>
+</body>
+</html>
